@@ -1,0 +1,25 @@
+# Project Description
+
+This is a SvelteKit project, intended to be deployed on Vercel, that provides a code highlighting API service.
+
+## Current Status
+
+- **Shiki Integration**: The project successfully integrates the Shiki syntax highlighter.
+- **Highlight API Endpoint**: An API endpoint is available at `/api/highlight` that accepts POST requests.
+  - **Parameters**:
+    - `code` (required): A raw string representing the code to be highlighted.
+    - `language` (required): A string specifying the syntax language of the provided code.
+    - `theme` (optional): A string specifying the Shiki theme to use for highlighting. Defaults to `one-dark-pro`.
+  - **Response**: Returns the highlighted code as an HTML string.
+- **Demo Page**: A demo page is available at `/demo` that showcases the API by highlighting example JavaScript code.
+  - The demo page uses Svelte 5 runes syntax.
+  - The `{@html}` tag is used to render the highlighted code, with the ESLint warning suppressed as the input is trusted.
+
+## Development Guidelines
+
+- When modifying or creating Svelte components, always adhere to the Svelte 5 runes grammar.
+
+## Future Plans (Implied)
+
+- Further development of the API service.
+- Potential expansion of demo features.
