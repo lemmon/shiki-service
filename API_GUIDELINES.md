@@ -30,3 +30,17 @@ http POST https://hl.fouram.co/api/highlight code='console.log("Hello, World!");
 ```bash
 http POST https://hl.fouram.co/api/highlight code='print("Hello, Python!")' language='python'
 ```
+
+**Success Response (JSON)**:
+```json
+{
+  "html": "<pre class=\"shiki one-dark-pro\" style=\"background-color:#282c34;color:#abb2bf\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#61afef\">print</span><span style=\"color:#abb2bf\">(</span><span style=\"color:#98c379\">\"Hello, Python!\"</span><span style=\"color:#abb2bf\">)</span></span></code></pre>"
+}
+```
+
+**Error Response (JSON)**:
+```json
+{
+  "error": "Missing code or language parameter"
+}
+```

@@ -15,6 +15,22 @@ This is a SvelteKit project, intended to be deployed on Vercel, that provides a 
   - The demo page uses Svelte 5 runes syntax.
   - The `{@html}` tag is used to render the highlighted code, with the ESLint warning suppressed as the input is trusted.
 
+## API Response Examples
+
+**Success Response (JSON)**:
+```json
+{
+  "html": "<pre class=\"shiki one-dark-pro\" style=\"background-color:#282c34;color:#abb2bf\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#61afef\">print</span><span style=\"color:#abb2bf\">(</span><span style=\"color:#98c379\">\"Hello, Python!\"</span><span style=\"color:#abb2bf\">)</span></span></code></pre>"
+}
+```
+
+**Error Response (JSON)**:
+```json
+{
+  "error": "Missing code or language parameter"
+}
+```
+
 ## Development Guidelines
 
 - When modifying or creating Svelte components, always adhere to the Svelte 5 runes grammar.
