@@ -1,4 +1,8 @@
-# Package Managers
+.svelte-kit/
+.vercel/
+build/
+node_modules/
 package-lock.json
-pnpm-lock.yaml
-yarn.lock
+
+# Byte-exact output of the live service
+tests/fixtures/

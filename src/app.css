@@ -1,34 +1,57 @@
 @import 'tailwindcss';
 
+/* Tokens come from the Tablo Design System (github.com/lemmon/tablo, DESIGN.md).
+   Copy the others over when a page starts using them. */
 @theme {
-	--color-text: #040404;
-	--color-background: #ffffff;
-}
+  --color-foreground: var(--color-neutral-950);
+  --color-background: var(--color-white);
 
-@utility grid-cols-fill-* {
-	grid-template-columns: repeat(
-		auto-fill,
-		minmax(min(calc(var(--spacing) * --value(integer)), 100%), 1fr)
-	);
+  /* Blue marks the site: its name, the loading bar and focus outlines */
+  --color-blue: #00f;
+  --color-blue-strong: #00f;
+
+  --text-base: 1rem;
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.375rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5rem;
+
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
 }
 
 @layer base {
-	html {
-		color: var(--color-text);
-		background-color: var(--color-background);
-		line-height: 1;
-		text-underline-offset: 2px;
-		& * {
-			text-decoration-thickness: 1px;
-		}
-	}
+  body {
+    color: var(--color-foreground);
+    background-color: var(--color-background);
+    line-height: 1;
+    text-underline-offset: 2px;
+    & * {
+      text-decoration-thickness: 1px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-strong);
+    outline-offset: 2px;
+  }
+
+  /* Semibold, not Tailwind's bold: 700 reads too harsh, especially in SF Pro.
+     A plain selector so it wins over Preflight's b/strong reset in the same layer. */
+  b,
+  strong {
+    font-weight: 600;
+  }
 }
 
-.-d,
-.-d *.-d {
-	outline: 1px dashed var(--color-purple-500);
-}
-
-.-d * {
-	outline: 1px dashed var(--color-cyan-500);
+@layer components {
+  /* Tablo's button as a pill, with a minimum width so a short label
+     doesn't make a stub. Colour comes with it in the markup: bg-foreground
+     text-background for the main action, bg-neutral-500/10 for the rest. Block on
+     its own: put buttons side by side in a flex row. */
+  .button {
+    @apply flex min-w-32 cursor-pointer items-center justify-center gap-1 rounded-full px-6 py-4 text-center text-xl/6;
+  }
 }

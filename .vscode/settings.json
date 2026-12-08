@@ -1,18 +1,32 @@
 {
-	"editor.formatOnSave": true,
-	"files.exclude": {
-		"node_modules": true,
-		"package-lock.json": true,
-		".output": true,
-		".svelte-kit": true,
-		".vercel": true,
-		"build": true,
-		"vite.config.js.timestamp-*": true
-	},
-	"files.trimFinalNewlines": true,
-	"eslint.enable": true,
-	"eslint.validate": ["javascript", "javascriptreact", "svelte"],
-	"editor.codeActionsOnSave": {
-		"source.fixAll.eslint": "always"
-	}
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[svelte]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[tailwindcss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "prettier.documentSelectors": ["**/*.svelte", "**/*.css"],
+  "eslint.validate": ["javascript", "svelte"],
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "files.exclude": {
+    "**/.svelte-kit": true,
+    "**/.vercel": true,
+    "**/node_modules": true,
+    "**/vite.config.js.timestamp-*": true,
+    "build": true,
+    "package-lock.json": true
+  },
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": false
 }

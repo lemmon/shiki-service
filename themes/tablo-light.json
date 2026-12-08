@@ -1,0 +1,113 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "tablo-light",
+  "displayName": "Tablo Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#ffffff",
+    "editor.foreground": "#0a0a0a",
+    "editor.selectionBackground": "#0000ff1a",
+    "editorLineNumber.foreground": "#737373",
+    "editorCursor.foreground": "#0000ff"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments and punctuation: muted",
+      "scope": [
+        "comment",
+        "punctuation",
+        "meta.brace",
+        "constant.character.escape.line-continuation",
+        "markup.quote",
+        "meta.diff.header",
+        "meta.diff.range"
+      ],
+      "settings": { "foreground": "#737373" }
+    },
+    {
+      "name": "Keywords, tags and keys: blue",
+      "scope": [
+        "keyword",
+        "storage",
+        "variable.language",
+        "entity.name.tag",
+        "support.type.property-name",
+        "punctuation.support.type.property-name",
+        "punctuation.definition.keyword",
+        "markup.heading",
+        "punctuation.definition.heading",
+        "markup.underline.link",
+        "string.other.link"
+      ],
+      "settings": { "foreground": "#0000ff" }
+    },
+    {
+      "name": "Operators stay in the text colour, except the ones that are words",
+      "scope": "keyword.operator",
+      "settings": { "foreground": "#0a0a0a" }
+    },
+    {
+      "scope": [
+        "keyword.operator.new",
+        "keyword.operator.expression",
+        "keyword.operator.word",
+        "keyword.operator.logical.python"
+      ],
+      "settings": { "foreground": "#0000ff" }
+    },
+    {
+      "name": "Strings: green",
+      "scope": ["string", "punctuation.definition.string", "markup.inserted"],
+      "settings": { "foreground": "#028002" }
+    },
+    {
+      "name": "Shell arguments are words, not strings",
+      "scope": ["string.unquoted.argument.shell", "string.unquoted.shell"],
+      "settings": { "foreground": "#0a0a0a" }
+    },
+    {
+      "name": "Numbers, constants, attributes and flags: purple",
+      "scope": [
+        "constant",
+        "support.constant",
+        "keyword.other.unit",
+        "entity.other.attribute-name",
+        "punctuation.definition.entity",
+        "constant.other.option",
+        "markup.inline.raw"
+      ],
+      "settings": { "foreground": "#a204f3" }
+    },
+    {
+      "name": "Names and variables: the text colour",
+      "scope": [
+        "variable",
+        "entity.name.function",
+        "entity.name.type",
+        "entity.name.command",
+        "entity.other.inherited-class",
+        "support.function",
+        "support.class",
+        "support.type",
+        "punctuation.definition.variable"
+      ],
+      "settings": { "foreground": "#0a0a0a" }
+    },
+    {
+      "scope": ["markup.deleted", "invalid"],
+      "settings": { "foreground": "#d50402" }
+    },
+    {
+      "scope": "markup.changed",
+      "settings": { "foreground": "#8c6e00" }
+    },
+    {
+      "scope": "markup.bold",
+      "settings": { "fontStyle": "bold" }
+    },
+    {
+      "scope": "markup.italic",
+      "settings": { "fontStyle": "italic" }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<pre class="shiki one-dark-pro" style="background-color:#282c34;color:#abb2bf" tabindex="0"><code><span class="line"><span style="color:#7F848E;font-style:italic">#!/bin/bash</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># Check if 'uuidgen' command is available</span></span>
+<span class="line"><span style="color:#C678DD">if</span><span style="color:#ABB2BF"> ! </span><span style="color:#56B6C2">command</span><span style="color:#D19A66"> -v</span><span style="color:#98C379"> uuidgen</span><span style="color:#ABB2BF"> &#x26;> /dev/null; </span><span style="color:#C678DD">then</span></span>
+<span class="line"><span style="color:#56B6C2">  echo</span><span style="color:#98C379"> "uuidgen command not found. Please install it first."</span></span>
+<span class="line"><span style="color:#56B6C2">  exit</span><span style="color:#D19A66"> 1</span></span>
+<span class="line"><span style="color:#C678DD">fi</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic"># Loop through all .png files in the current directory</span></span>
+<span class="line"><span style="color:#C678DD">for</span><span style="color:#E06C75"> file</span><span style="color:#C678DD"> in</span><span style="color:#98C379"> *.png</span><span style="color:#ABB2BF">; </span><span style="color:#C678DD">do</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">  # Skip if no PNG files found</span></span>
+<span class="line"><span style="color:#C678DD">  if</span><span style="color:#ABB2BF"> [ </span><span style="color:#56B6C2">!</span><span style="color:#56B6C2"> -e</span><span style="color:#98C379"> "</span><span style="color:#E06C75">$file</span><span style="color:#98C379">"</span><span style="color:#ABB2BF"> ]; </span><span style="color:#C678DD">then</span></span>
+<span class="line"><span style="color:#56B6C2">    echo</span><span style="color:#98C379"> "No PNG files found in the current directory."</span></span>
+<span class="line"><span style="color:#56B6C2">    exit</span><span style="color:#D19A66"> 0</span></span>
+<span class="line"><span style="color:#C678DD">  fi</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">  # Generate a random UUID v4 and convert to lowercase</span></span>
+<span class="line"><span style="color:#E06C75">  uuid</span><span style="color:#56B6C2">=</span><span style="color:#ABB2BF">$(</span><span style="color:#61AFEF">uuidgen</span><span style="color:#ABB2BF"> | </span><span style="color:#61AFEF">tr</span><span style="color:#98C379"> '[:upper:]'</span><span style="color:#98C379"> '[:lower:]'</span><span style="color:#ABB2BF">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">  # Rename the file</span></span>
+<span class="line"><span style="color:#61AFEF">  mv</span><span style="color:#98C379"> "</span><span style="color:#E06C75">$file</span><span style="color:#98C379">"</span><span style="color:#98C379"> "${</span><span style="color:#E06C75">uuid</span><span style="color:#98C379">}.png"</span></span>
+<span class="line"><span style="color:#C678DD">done</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#56B6C2">echo</span><span style="color:#98C379"> "All PNG files have been renamed to random lowercase UUIDs."</span></span></code></pre>
