@@ -33,6 +33,10 @@ default theme. Keep the API compatible with it:
   caller got wrong and 500 for our side. Keep `docs/api.md` in step with the endpoint.
 - SvelteKit's CSRF check rejects a cross-site `POST` without a JSON content type
   (403) before the endpoint runs. That's fine for the API's callers; leave it on.
+- Vercel streams the answers (the adapter sets `experimentalResponseStreaming`), so its
+  4.5 MB response limit doesn't apply: a 1 MB snippet came back live as 5.7 MB of JSON
+  (December 2026). Don't cap `code` for the answer's sake; Vercel's 4.5 MB request
+  limit already bounds the input, and that much takes a few seconds to highlight.
 
 ## Design
 
